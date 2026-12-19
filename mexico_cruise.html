@@ -141,10 +141,31 @@
   .day-item[data-type="pv"]{border-left-color:#16a34a} .day-item[data-type="mz"]{border-left-color:#ea580c} .day-item[data-type="cabo"]{border-left-color:#d4a843}
   table{width:100%;border-collapse:collapse;font-size:0.84rem} td{padding:8px 4px;border-bottom:1px solid #f0f0f0} td:last-child{text-align:right;font-weight:700}
   .pack{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:0.88rem;cursor:pointer}
+  .hero.photo{background:linear-gradient(180deg,rgba(6,30,52,.35) 0%,rgba(6,30,52,.85) 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Holland_America_Koningsdam_in_Astoria%2C_OR.jpg?width=1200") center 60%/cover no-repeat;padding:70px 24px 26px}
+  .hero.photo h1{text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  .port-card{padding:0;overflow:hidden}
+  .port-card img{width:100%;height:210px;object-fit:cover;display:block}
+  .port-body{padding:16px 18px 18px}
+  .port-body h3{font-size:1.15rem;color:var(--deep);margin-bottom:2px}
+  .port-meta{font-size:0.75rem;color:var(--muted);margin-bottom:10px}
+  .port-body p{font-size:0.86rem;line-height:1.6;color:#374151;margin-bottom:10px}
+  .facts{background:#fff8e1;border-left:4px solid #f59e0b;border-radius:8px;padding:10px 14px}
+  .facts h4{font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;color:#92400e;margin-bottom:6px}
+  .facts li{font-size:0.82rem;line-height:1.55;margin-left:16px;margin-bottom:4px;color:#5b4410}
+  .day-img{width:100%;height:120px;object-fit:cover;border-radius:8px;margin-top:8px;display:block}
+  .wx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .wx{background:#f0f9ff;border-radius:10px;padding:12px;text-align:center}
+  .wx .d{font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase}
+  .wx .p{font-size:0.82rem;font-weight:700;color:var(--deep);margin:2px 0}
+  .wx .i{font-size:2rem;line-height:1.2}
+  .wx .t{font-size:1.05rem;font-weight:800}
+  .wx .r{font-size:0.72rem;color:#0369a1}
+  .credits{font-size:0.7rem;color:var(--muted);text-align:center;padding:10px 16px 30px;line-height:1.6}
+  .credits a{color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="hero">
+<div class="hero photo">
   <span class="hero-flags">🚢 🇲🇽 🌴</span>
   <h1>Mexican Riviera Cruise</h1>
   <div class="subtitle">David &amp; Diana · Holland America Koningsdam · 7 nights</div>
@@ -155,6 +176,8 @@
 <div class="tab-bar">
   <button class="tab-btn active" onclick="showTab('today',this)">📍 Today</button>
   <button class="tab-btn" onclick="showTab('itinerary',this)">🗓 Itinerary</button>
+  <button class="tab-btn" onclick="showTab('weather',this)">🌤 Weather</button>
+  <button class="tab-btn" onclick="showTab('ports',this)">🌎 Ports &amp; History</button>
   <button class="tab-btn" onclick="showTab('ship',this)">🛳 Ship &amp; Cabin</button>
   <button class="tab-btn" onclick="showTab('excursions',this)">🐋 Excursions</button>
   <button class="tab-btn" onclick="showTab('packing',this)">🎒 Packing</button>
@@ -165,6 +188,53 @@
 <div id="tab-itinerary" class="tab-content">
   <div class="card"><div class="card-title">Full Trip</div><div id="itinerary-list"></div></div>
   <div class="alert alert-warn"><strong>⏰ Go by ship time</strong>Local time in port can differ from the ship's clock. Check the all-aboard time each morning.</div>
+</div>
+
+
+<div id="tab-weather" class="tab-content">
+  <div class="card"><div class="card-title">Live forecast for each port day</div><div id="wx-container" class="wx-grid"><div class="t-sub">Loading forecast…</div></div>
+  <div class="t-sub" style="margin-top:10px">Forecasts from Open-Meteo, refreshed every time you open this page. Highs/lows in °F.</div></div>
+  <div class="card"><div class="card-title">Typical December daytime highs</div>
+    <table><tr><td>San Diego</td><td>65–68°F</td></tr><tr><td>Puerto Vallarta</td><td>80–85°F</td></tr><tr><td>Mazatlán</td><td>77–81°F</td></tr><tr><td>Cabo San Lucas</td><td>76–81°F</td></tr></table></div>
+</div>
+
+<div id="tab-ports" class="tab-content">
+  <div class="card port-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Puerto_Vallarta%2C_Jalisco%2C_2025_-_151.jpg?width=900" alt="Sunset on the beach at Puerto Vallarta" loading="lazy">
+    <div class="port-body"><span class="city-pill city-pv">Tue Dec 29 · 8 AM – 5 PM</span><h3>Puerto Vallarta, Jalisco</h3><div class="port-meta">On Banderas Bay · Sierra Madre foothills</div>
+    <p>Puerto Vallarta began as a small port on Banderas Bay, formally founded in the 1850s as Puerto Las Peñas and renamed in 1918 for Jalisco governor Ignacio Vallarta. For decades it was a quiet fishing and farming town, reachable mostly by boat or small plane.</p>
+    <p>That changed in 1963–64, when John Huston filmed <em>The Night of the Iguana</em> here with Richard Burton and Ava Gardner, and Elizabeth Taylor's presence made the town a media sensation. Tourism has driven the growth ever since, but the cobblestone Old Town survived.</p>
+    <div class="facts"><h4>Fun facts</h4><ul>
+      <li>The Malecón boardwalk is lined with sculptures, including the famous seahorse (<em>Caballito de Mar</em>) from 1976.</li>
+      <li>The crown on top of the Our Lady of Guadalupe church is a town landmark.</li>
+      <li>Banderas Bay is one of the largest bays in North America, and humpback whales arrive each winter.</li></ul></div></div></div>
+
+  <div class="card port-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_along_the_Malecon_-_Mazatlan_-_Sinaloa_-_Mexico_-_01.jpg?width=900" alt="Sunset along the Mazatlán Malecón" loading="lazy">
+    <div class="port-body"><span class="city-pill city-mz">Wed Dec 30 · 8 AM – 5 PM</span><h3>Mazatlán, Sinaloa</h3><div class="port-meta">"Place of the deer" in Nahuatl</div>
+    <p>The name Mazatlán comes from Nahuatl and is usually translated "place of the deer." Spanish settlers arrived in the 1500s, but the city grew mainly in the 1800s as a Pacific trading port, with German merchants and immigrants playing a big role.</p>
+    <p>Its historic center was neglected for decades and then restored, and it is now one of the most atmospheric colonial districts on Mexico's Pacific coast. The city is famous for its shrimp and for one of Mexico's biggest Carnaval celebrations.</p>
+    <div class="facts"><h4>Fun facts</h4><ul>
+      <li>The Malecón seafront is among the longest continuous ocean boardwalks in the world.</li>
+      <li>El Faro, the lighthouse on a hilltop, is often described as one of the highest natural-site lighthouses in the world.</li>
+      <li>Pacífico beer was first brewed here in 1900 and is still the local favorite.</li>
+      <li>The shrimp fleet is one of the biggest in Mexico, so order the shrimp.</li></ul></div></div></div>
+
+  <div class="card port-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El_Arco%2C_Cabo_San_Lucas%2C_M%C3%A9xico%2C_2024-12-22%2C_DD_03.jpg?width=900" alt="El Arco rock arch at Cabo San Lucas" loading="lazy">
+    <div class="port-body"><span class="city-pill city-cabo">Thu Dec 31 · 7 AM – 2 PM</span><h3>Cabo San Lucas, Baja California Sur</h3><div class="port-meta">Land's End · where the Pacific meets the Sea of Cortez</div>
+    <p>The Pericú people lived at the tip of Baja for thousands of years before Europeans arrived. Spanish ships began stopping here in the 1500s, and the cape became a hideout for English privateers who preyed on Manila galleons returning from Asia. Thomas Cavendish famously captured the treasure ship <em>Santa Ana</em> nearby in 1587.</p>
+    <p>For most of the 20th century Cabo was a tiny fishing village with a cannery. Paved roads and the Transpeninsular Highway in the 1970s opened it up, and it is now one of Mexico's top resort destinations.</p>
+    <div class="facts"><h4>Fun facts</h4><ul>
+      <li>El Arco is the rock arch at Land's End. Sea lions often haul out on the rocks beside it.</li>
+      <li>Humpback whales visit from roughly December to April, so your whale-watching cruise is perfectly timed.</li>
+      <li>Cabo is world-famous for marlin fishing, and big tournaments are held each year.</li>
+      <li>Your visit is shorter than the others (7 AM – 2 PM), so keep an eye on the ship's all-aboard time.</li></ul></div></div></div>
+
+  <div class="card port-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/San_Diego_Night_Skyline.jpg?width=900" alt="San Diego skyline at night from the bay" loading="lazy">
+    <div class="port-body"><span class="city-pill city-sd">Home port · Dec 26 &amp; Jan 2</span><h3>San Diego, California</h3><div class="port-meta">Where you sail from and back to</div>
+    <p>In 1542 Juan Rodríguez Cabrillo sailed into San Diego Bay, becoming the first European to reach what is now the U.S. West Coast. In 1769 the Spanish founded Mission San Diego de Alcalá, the first of California's missions, and the Old Town nearby is considered the birthplace of European settlement in California.</p>
+    <div class="facts"><h4>Fun facts</h4><ul>
+      <li>San Diego is home to one of the largest U.S. Navy fleet concentrations in the world.</li>
+      <li>The Hotel del Coronado opened in 1888 and is still a landmark across the bay.</li>
+      <li>The San Diego Zoo dates to 1916 and grew out of exhibits left from the 1915 Panama-California Exposition.</li></ul></div></div></div>
 </div>
 
 <div id="tab-ship" class="tab-content">
@@ -180,6 +250,11 @@
       <a href="https://maps.google.com/?q=B+Street+Cruise+Ship+Terminal+San+Diego" target="_blank" class="btn-sm btn-map">🗺 San Diego cruise terminal</a>
     </div>
   </div>
+  <div class="card"><div class="card-title">About Koningsdam</div>
+    <div class="facts"><h4>Fun facts</h4><ul>
+      <li>Koningsdam entered service in 2016 and is named for the Dutch king (<em>koning</em> means "king"). Holland America Line itself dates to 1873 in Rotterdam.</li>
+      <li>The ship has a Music Walk with live venues, including B.B. King's Blues Club and the Lincoln Center Stage.</li>
+      <li>She carries roughly 2,600 guests and was built by Fincantieri in Italy.</li></ul></div></div>
   <div class="alert alert-info"><strong>Before you go</strong>Complete Holland America online check-in and confirm the terminal and boarding time there.</div>
 </div>
 
@@ -197,6 +272,7 @@
 
 <div id="tab-packing" class="tab-content"><div class="card"><div class="card-title">Packing checklist</div><div id="pack-list"></div></div></div>
 
+<div class="credits">Photos via Wikimedia Commons: Koningsdam © Matthew Groh (CC BY-SA 4.0) · Puerto Vallarta © Another Believer (CC BY-SA 4.0) · Mazatlán © Adam Jones (CC BY 4.0) · Cabo El Arco © Diego Delso (CC BY-SA 4.0) · San Diego © Eric (CC BY-SA 4.0). The ship photo shows Koningsdam in Astoria, OR.</div>
 <script>
 const days=[
  {date:'2026-12-26',label:'Sat, Dec 26',city:'San Diego — Embark',type:'sd',plan:'Board Koningsdam. Ship departs 5:00 PM.',tags:['🚢 Departs 5PM']},
@@ -218,7 +294,8 @@ if(now<start) txt.innerHTML='🚢 We sail in <span>'+diff+' day'+(diff===1?'':'s
 else if(now<=end){bar.classList.add('active'); txt.innerHTML='🌊 Cruising! <span>Day '+(Math.round((now-start)/86400000)+1)+' of 8</span>';}
 else txt.innerHTML='🎉 Welcome home!';
 const tags=d=>d.tags.length?'<div class="day-tags">'+d.tags.map(t=>'<span class="tag tag-act">'+t+'</span>').join('')+'</div>':'';
-const item=d=>'<div class="day-item'+(d.date===ts?' today-item':'')+(d.date<ts?' past-item':'')+'" data-type="'+d.type+'">'+(d.date===ts?'<span class="day-badge">TODAY</span>':'')+'<div class="day-label">'+d.label+'</div><span class="city-pill city-'+d.type+'">'+d.city+'</span><div class="day-plan">'+d.plan+'</div>'+tags(d)+'</div>';
+const IM={pv:'https://commons.wikimedia.org/wiki/Special:FilePath/Puerto_Vallarta%2C_Jalisco%2C_2025_-_151.jpg?width=900',mz:'https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_along_the_Malecon_-_Mazatlan_-_Sinaloa_-_Mexico_-_01.jpg?width=900',cabo:'https://commons.wikimedia.org/wiki/Special:FilePath/El_Arco%2C_Cabo_San_Lucas%2C_M%C3%A9xico%2C_2024-12-22%2C_DD_03.jpg?width=900',sd:'https://commons.wikimedia.org/wiki/Special:FilePath/San_Diego_Night_Skyline.jpg?width=900'};
+const item=d=>'<div class="day-item'+(d.date===ts?' today-item':'')+(d.date<ts?' past-item':'')+'" data-type="'+d.type+'">'+(d.date===ts?'<span class="day-badge">TODAY</span>':'')+'<div class="day-label">'+d.label+'</div><span class="city-pill city-'+d.type+'">'+d.city+'</span><div class="day-plan">'+d.plan+'</div>'+(IM[d.type]?'<img class="day-img" src="'+IM[d.type]+'" alt="" loading="lazy">':'')+tags(d)+'</div>';
 document.getElementById('itinerary-list').innerHTML=days.map(item).join('');
 const today=days.find(d=>d.date===ts);
 document.getElementById('today-container').innerHTML=today?item(today):
@@ -227,6 +304,14 @@ const pack=['Passports','Boarding pass / check-in documents','Reef-safe sunscree
 let done={}; try{done=JSON.parse(localStorage.getItem('mex-pack'))||{};}catch(e){}
 const pl=document.getElementById('pack-list');
 pack.forEach(p=>{const l=document.createElement('label');l.className='pack';const c=document.createElement('input');c.type='checkbox';c.checked=!!done[p];c.onchange=()=>{done[p]=c.checked;try{localStorage.setItem('mex-pack',JSON.stringify(done));}catch(e){}};l.append(c,p);pl.append(l);});
+const WX=[{n:'San Diego',d:'2026-12-26',lat:32.72,lon:-117.17},{n:'Puerto Vallarta',d:'2026-12-29',lat:20.65,lon:-105.24},{n:'Mazatlán',d:'2026-12-30',lat:23.22,lon:-106.42},{n:'Cabo San Lucas',d:'2026-12-31',lat:22.89,lon:-109.91},{n:'San Diego',d:'2027-01-02',lat:32.72,lon:-117.17}];
+const ico=c=>c===0?'☀️':c<=2?'🌤️':c===3?'☁️':c<=48?'🌫️':c<=67?'🌧️':c<=77?'🌨️':c<=82?'🌦️':'⛈️';
+const wd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});};
+Promise.all(WX.map(w=>fetch('https://api.open-meteo.com/v1/forecast?latitude='+w.lat+'&longitude='+w.lon+'&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&start_date='+w.d+'&end_date='+w.d).then(r=>r.json()).then(j=>({w,x:j.daily})).catch(()=>({w,x:null})))).then(res=>{
+  document.getElementById('wx-container').innerHTML=res.map(({w,x})=>{
+    const ok=x&&x.temperature_2m_max&&x.temperature_2m_max[0]!=null;
+    return '<div class="wx"><div class="d">'+wd(w.d)+'</div><div class="p">'+w.n+'</div>'+(ok?'<div class="i">'+ico(x.weathercode[0])+'</div><div class="t">'+Math.round(x.temperature_2m_max[0])+'° / '+Math.round(x.temperature_2m_min[0])+'°</div><div class="r">💧 '+(x.precipitation_probability_max[0]??0)+'% rain</div>':'<div class="t-sub" style="margin-top:8px">Forecast not available yet. Check back closer to the date.</div>')+'</div>';}).join('');
+});
 function showTab(n,b){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');b.classList.add('active');}
 </script>
 </body>
