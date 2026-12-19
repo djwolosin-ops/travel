@@ -162,6 +162,31 @@
   .wx .r{font-size:0.72rem;color:#0369a1}
   .credits{font-size:0.7rem;color:var(--muted);text-align:center;padding:10px 16px 30px;line-height:1.6}
   .credits a{color:var(--muted)}
+  body{background:linear-gradient(180deg,#f3f4f8 0%,#e6f4fb 100%) fixed}
+  .waves{display:block;width:100%;height:34px;margin-top:-1px}
+  .sail{background:linear-gradient(160deg,#0b2d4d 0%,#0369a1 55%,#f59e0b 160%);color:#fff;border-radius:16px;padding:22px 18px 20px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 6px 22px rgba(3,105,161,.3)}
+  .sail::after{content:'🌅';position:absolute;right:-6px;bottom:-14px;font-size:5.5rem;opacity:.18}
+  .sail .k{font-size:0.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+  .sail .big{font-size:1.1rem;font-weight:800;margin:4px 0 14px}
+  .cd{display:flex;justify-content:center;gap:10px}
+  .cd div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 4px;min-width:66px;backdrop-filter:blur(4px)}
+  .cd b{display:block;font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+  .cd span{font-size:0.62rem;text-transform:uppercase;letter-spacing:1px;opacity:.8}
+  .statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .stat{background:#fff;border-radius:12px;padding:12px 4px;text-align:center;box-shadow:var(--card-shadow)}
+  .stat b{display:block;font-size:1.4rem;color:var(--teal)}
+  .stat span{font-size:0.62rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700}
+  .strip{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .pcard{flex:none;width:230px;height:290px;border-radius:16px;position:relative;overflow:hidden;scroll-snap-align:start;box-shadow:var(--card-shadow);background-size:cover;background-position:center}
+  .pcard::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,25,45,.85) 100%)}
+  .pcard .c{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;color:#fff}
+  .pcard .c small{display:block;font-size:0.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+  .pcard .c strong{font-size:1.15rem;line-height:1.2;display:block;margin:2px 0}
+  .pcard .c em{font-style:normal;font-size:0.76rem;opacity:.9}
+  .todayhero{height:190px;border-radius:12px;background-size:cover;background-position:center;margin:-2px 0 12px;position:relative;overflow:hidden}
+  .todayhero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,25,45,.8))}
+  .todayhero b{position:absolute;left:14px;bottom:10px;z-index:2;color:#fff;font-size:1.3rem}
 </style>
 </head>
 <body>
@@ -171,7 +196,8 @@
   <div class="subtitle">David &amp; Diana · Holland America Koningsdam · 7 nights</div>
   <div class="dates">Dec 26, 2026 – Jan 2, 2027 · San Diego → Puerto Vallarta → Mazatlán → Cabo San Lucas → San Diego</div>
 </div>
-<div class="countdown-bar" id="countdown-bar"><span id="countdown-text">7-night cruise · Dec 26 – Jan 2</span></div>
+<svg class="waves" viewBox="0 0 1200 34" preserveAspectRatio="none"><path d="M0,18 C150,34 300,2 450,18 C600,34 750,2 900,18 C1050,34 1150,8 1200,16 L1200,0 L0,0 Z" fill="#0c3a5b"/></svg>
+<div class="countdown-bar" id="countdown-bar" style="margin-top:-34px;padding-top:6px;position:relative"><span id="countdown-text">7-night cruise · Dec 26 – Jan 2</span></div>
 
 <div class="tab-bar">
   <button class="tab-btn active" onclick="showTab('today',this)">📍 Today</button>
@@ -298,8 +324,23 @@ const IM={pv:'https://commons.wikimedia.org/wiki/Special:FilePath/Puerto_Vallart
 const item=d=>'<div class="day-item'+(d.date===ts?' today-item':'')+(d.date<ts?' past-item':'')+'" data-type="'+d.type+'">'+(d.date===ts?'<span class="day-badge">TODAY</span>':'')+'<div class="day-label">'+d.label+'</div><span class="city-pill city-'+d.type+'">'+d.city+'</span><div class="day-plan">'+d.plan+'</div>'+(IM[d.type]?'<img class="day-img" src="'+IM[d.type]+'" alt="" loading="lazy">':'')+tags(d)+'</div>';
 document.getElementById('itinerary-list').innerHTML=days.map(item).join('');
 const today=days.find(d=>d.date===ts);
-document.getElementById('today-container').innerHTML=today?item(today):
- '<div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:2.5rem">🌊</div><div style="font-size:1.1rem;font-weight:700;margin:6px 0">'+(diff>0?diff+' day'+(diff===1?'':'s')+' until we sail!':'What a trip!')+'</div><div style="font-size:0.85rem;color:var(--muted)">Dec 26 – Jan 2 · Mexican Riviera</div></div>';
+const PH={pv:IM.pv,mz:IM.mz,cabo:IM.cabo,sd:IM.sd};
+function renderToday(){
+  const el=document.getElementById('today-container');
+  const strip='<div class="card-title" style="margin:6px 2px 8px">Where we\'re going</div><div class="strip">'+[['pv','Puerto Vallarta','Tue Dec 29','Malecón · Old Town · art class'],['mz','Mazatlán','Wed Dec 30','Aquarium · seafood · sunsets'],['cabo','Cabo San Lucas','Thu Dec 31','El Arco · whale watching · NYE']].map(p=>'<div class="pcard" style="background-image:url(\''+PH[p[0]]+'\')"><div class="c"><small>'+p[2]+'</small><strong>'+p[1]+'</strong><em>'+p[3]+'</em></div></div>').join('')+'</div>';
+  if(today){
+    el.innerHTML='<div class="card">'+(PH[today.type]?'<div class="todayhero" style="background-image:url(\''+PH[today.type]+'\')"><b>'+today.city+'</b></div>':'<div class="todayhero" style="background-image:url(\''+IM.sd+'\');filter:hue-rotate(0deg)"><b>'+today.city+'</b></div>')+'<div class="card-title">Today · '+today.label+'</div><div class="day-plan" style="font-size:0.95rem">'+today.plan+'</div>'+tags(today)+'</div>'+strip;
+    return;
+  }
+  if(now>end){el.innerHTML='<div class="sail"><div class="k">Cruise complete</div><div class="big">Welcome home! 🌴</div></div>'+strip;return;}
+  el.innerHTML='<div class="sail"><div class="k">Mexican Riviera · Holland America Koningsdam</div><div class="big">Sailing from San Diego Dec 26 at 5:00 PM</div><div class="cd" id="cd"></div></div>'
+   +'<div class="statrow"><div class="stat"><b>7</b><span>Nights</span></div><div class="stat"><b>3</b><span>Mexican ports</span></div><div class="stat"><b>3</b><span>Excursions</span></div><div class="stat"><b>🥂</b><span>NYE at sea</span></div></div>'
+   +strip
+   +'<div class="card" style="margin-top:6px"><div class="card-title">Before we sail</div><div class="day-plan">✅ Excursions booked · ✅ Internet plans purchased<br>⬜ Online check-in &amp; boarding time · ⬜ Passports · ⬜ Packing (see the Packing tab)</div></div>';
+  const tick=()=>{let ms=new Date(2026,11,26,17,0)-new Date();if(ms<0)ms=0;const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;const c=document.getElementById('cd');if(c)c.innerHTML=[[d,'Days'],[h,'Hours'],[m,'Min'],[sc,'Sec']].map(x=>'<div><b>'+String(x[0]).padStart(2,'0')+'</b><span>'+x[1]+'</span></div>').join('');};
+  tick();setInterval(tick,1000);
+}
+renderToday();
 const pack=['Passports','Boarding pass / check-in documents','Reef-safe sunscreen','Sunglasses and hat','Swimsuits','Comfortable walking shoes','Light layer for evenings at sea','New Year\'s Eve outfit','Gym clothes','Seasickness remedy','Small bills (USD / pesos)','Binoculars for whale watching'];
 let done={}; try{done=JSON.parse(localStorage.getItem('mex-pack'))||{};}catch(e){}
 const pl=document.getElementById('pack-list');
