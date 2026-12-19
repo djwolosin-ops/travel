@@ -187,6 +187,12 @@
   .todayhero{height:190px;border-radius:12px;background-size:cover;background-position:center;margin:-2px 0 12px;position:relative;overflow:hidden}
   .todayhero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,25,45,.8))}
   .todayhero b{position:absolute;left:14px;bottom:10px;z-index:2;color:#fff;font-size:1.3rem}
+  .bday{background:linear-gradient(135deg,#be185d 0%,#f97316 100%);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:14px;text-align:center;box-shadow:0 6px 20px rgba(190,24,93,.25);position:relative;overflow:hidden}
+  .bday::after{content:'🎂';position:absolute;left:-8px;bottom:-16px;font-size:4.5rem;opacity:.18}
+  .bday .k{font-size:0.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+  .bday .big{font-size:1.05rem;font-weight:800;margin:3px 0 10px}
+  .bday .cd div{background:rgba(255,255,255,.18)}
+  .bday .cd b{font-size:1.5rem}
 </style>
 </head>
 <body>
@@ -306,7 +312,7 @@ const days=[
  {date:'2026-12-29',label:'Tue, Dec 29',city:'Puerto Vallarta',type:'pv',plan:'In port 8 AM – 5 PM. Excursion at 9:00 AM. Afterwards: the Malecón and Old Town cobblestone streets.',tags:['🎨 Colors of Vallarta 9AM']},
  {date:'2026-12-30',label:'Wed, Dec 30',city:'Mazatlán',type:'mz',plan:'In port 8 AM – 5 PM. Excursion at 8:30 AM. Historic plazas and fresh seafood.',tags:['🐠 Aquarium 8:30AM']},
  {date:'2026-12-31',label:'Thu, Dec 31',city:'Cabo San Lucas · New Year\'s Eve',type:'cabo',plan:'In port 7 AM – 2 PM (shorter day). Excursion at 9:00 AM. New Year\'s Eve on board tonight.',tags:['🐋 Whale watching 9AM','🥂 New Year\'s Eve']},
- {date:'2027-01-01',label:'Fri, Jan 1',city:'At Sea',type:'sea',plan:'Happy New Year! Sea day — cruising only.',tags:[]},
+ {date:'2027-01-01',label:'Fri, Jan 1',city:'At Sea',type:'sea',plan:'Happy New Year! Sea day — cruising only. And it\'s Diana\'s birthday! 🎂',tags:['🎂 Diana\'s Birthday']},
  {date:'2027-01-02',label:'Sat, Jan 2',city:'San Diego — Home',type:'sd',plan:'Arrive 7:00 AM and disembark.',tags:['🏠 Arrives 7AM']}
 ];
 const pad=n=>String(n).padStart(2,'0');
@@ -324,20 +330,30 @@ const item=d=>'<div class="day-item'+(d.date===ts?' today-item':'')+(d.date<ts?'
 document.getElementById('itinerary-list').innerHTML=days.map(item).join('');
 const today=days.find(d=>d.date===ts);
 const PH={pv:IM.pv,mz:IM.mz,cabo:IM.cabo,sd:IM.sd};
+function bdayHtml(){
+  const t=new Date(2027,0,1),n=new Date(),d0=new Date();d0.setHours(0,0,0,0);
+  const same=d0.getTime()===t.getTime();
+  if(same) return '<div class="bday"><div class="k">🎉 Today 🎉</div><div class="big">Happy Birthday, Diana! 🎂🥂</div></div>';
+  if(n>t) return '';
+  return '<div class="bday"><div class="k">🎂 Diana\'s Birthday · Fri Jan 1, at sea</div><div class="big">Countdown to the big day</div><div class="cd" id="bcd"></div></div>';
+}
+function bdayTick(){const c=document.getElementById('bcd');if(!c)return;let ms=new Date(2027,0,1)-new Date();if(ms<0)ms=0;const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;c.innerHTML=[[d,'Days'],[h,'Hours'],[m,'Min'],[sc,'Sec']].map(x=>'<div><b>'+String(x[0]).padStart(2,'0')+'</b><span>'+x[1]+'</span></div>').join('');}
 function renderToday(){
   const el=document.getElementById('today-container');
   const strip='<div class="card-title" style="margin:6px 2px 8px">Where we\'re going</div><div class="strip">'+[['pv','Puerto Vallarta','Tue Dec 29','Malecón · Old Town · art class'],['mz','Mazatlán','Wed Dec 30','Aquarium · seafood · sunsets'],['cabo','Cabo San Lucas','Thu Dec 31','El Arco · whale watching · NYE']].map(p=>'<div class="pcard" style="background-image:url(\''+PH[p[0]]+'\')"><div class="c"><small>'+p[2]+'</small><strong>'+p[1]+'</strong><em>'+p[3]+'</em></div></div>').join('')+'</div>';
   if(today){
-    el.innerHTML='<div class="card">'+(PH[today.type]?'<div class="todayhero" style="background-image:url(\''+PH[today.type]+'\')"><b>'+today.city+'</b></div>':'<div class="todayhero" style="background-image:url(\''+IM.sd+'\');filter:hue-rotate(0deg)"><b>'+today.city+'</b></div>')+'<div class="card-title">Today · '+today.label+'</div><div class="day-plan" style="font-size:0.95rem">'+today.plan+'</div>'+tags(today)+'</div>'+strip;
+    el.innerHTML='<div class="card">'+(PH[today.type]?'<div class="todayhero" style="background-image:url(\''+PH[today.type]+'\')"><b>'+today.city+'</b></div>':'<div class="todayhero" style="background-image:url(\''+IM.sd+'\');filter:hue-rotate(0deg)"><b>'+today.city+'</b></div>')+'<div class="card-title">Today · '+today.label+'</div><div class="day-plan" style="font-size:0.95rem">'+today.plan+'</div>'+tags(today)+'</div>'+bdayHtml()+strip;
+    bdayTick();setInterval(bdayTick,1000);
     return;
   }
   if(now>end){el.innerHTML='<div class="sail"><div class="k">Cruise complete</div><div class="big">Welcome home! 🌴</div></div>'+strip;return;}
   el.innerHTML='<div class="sail"><div class="k">Mexican Riviera · Holland America Koningsdam</div><div class="big">Sailing from San Diego Dec 26 at 5:00 PM</div><div class="cd" id="cd"></div></div>'
+   +bdayHtml()
    +'<div class="statrow"><div class="stat"><b>7</b><span>Nights</span></div><div class="stat"><b>3</b><span>Mexican ports</span></div><div class="stat"><b>3</b><span>Excursions</span></div><div class="stat"><b>🥂</b><span>NYE at sea</span></div></div>'
    +strip
    +'<div class="card" style="margin-top:6px"><div class="card-title">Before we sail</div><div class="day-plan">✅ Excursions booked · ✅ Internet plans purchased<br>⬜ Online check-in &amp; boarding time · ⬜ Passports · ⬜ Packing (see the Packing tab)</div></div>';
   const tick=()=>{let ms=new Date(2026,11,26,17,0)-new Date();if(ms<0)ms=0;const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;const c=document.getElementById('cd');if(c)c.innerHTML=[[d,'Days'],[h,'Hours'],[m,'Min'],[sc,'Sec']].map(x=>'<div><b>'+String(x[0]).padStart(2,'0')+'</b><span>'+x[1]+'</span></div>').join('');};
-  tick();setInterval(tick,1000);
+  tick();bdayTick();setInterval(()=>{tick();bdayTick();},1000);
 }
 renderToday();
 const pack=['Passports','Boarding pass / check-in documents','Reef-safe sunscreen','Sunglasses and hat','Swimsuits','Comfortable walking shoes','Light layer for evenings at sea','New Year\'s Eve outfit','Gym clothes','Seasickness remedy','Small bills (USD / pesos)','Binoculars for whale watching'];
